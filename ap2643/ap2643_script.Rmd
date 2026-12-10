@@ -1,0 +1,19 @@
+---
+title: "ap2643_plot_script"
+output: html_document
+date: "2026-12-10"
+---
+
+```{r}
+library("here")
+DATA <- readRDS(here("data","data.rds"))
+
+png(filename=here("ap2643","plot.png"),width=800,height=800,res=72*2)
+boxplot(circumference ~ temperature, data=DATA,
+        xlab="Temperature (C)",
+        ylab="Circumference (inches)",
+        main="Circumference of Trees by Temperature")
+dev.off()
+```
+
+
