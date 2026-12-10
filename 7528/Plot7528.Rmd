@@ -8,23 +8,29 @@ output: html_document
 ```{r setup, include=FALSE}
 knitr::opts_chunk$set(echo = TRUE)
 ```
-
-## R Markdown
-
-This is an R Markdown document. Markdown is a simple formatting syntax for authoring HTML, PDF, and MS Word documents. For more details on using R Markdown see <http://rmarkdown.rstudio.com>.
-
-When you click the **Knit** button a document will be generated that includes both content as well as the output of any embedded R code chunks within the document. You can embed an R code chunk like this:
-
-```{r cars}
-summary(cars)
+##Exercises for creating a plot
+```{r}
+install.packages("here",repos="http://cran.us.r-project.org")
+library(here)
+here()
+data<-readRDS("/Users/samuelayman/Uni cambridge/Classes/R/GIThub/WithSimon/data/data.rds")
+str(data)
 ```
+#creating my own plot
 
-## Including Plots
-
-You can also embed plots, for example:
-
-```{r pressure, echo=FALSE}
-plot(pressure)
+```{r}
+png(filename=here("test123","plot.png"),width=800,height=1200,bg="lightblue",res=72*2)
+install.packages("ggplot2",repos="http://cran.us.r-project.org")
+library(ggplot2)
+str(data$age) #numerical
+str(data$temperature) # numerical
+xtabs(~age,data)
+data$age<-as.factor(data$age)
+data$Tree<-factor(data$Tree,levels=c("1","2","3","4","5"))
+ggplot(data,aes(x=age,y=circumference))+geom_point()
+plot_combined<-ggplot(data,aes(x=age,y=circumference,fill=Tree))+geom_col(position="dodge")+theme_classic()+labs(x="Age",y="Circumference",title="Tree circumference by age")
+install.packages("gridExtra")
+library(gridExtra,)
+ggsave( "plot.png",plot = plot_combined, device = "png", path=here("7528"), width = 13,height=10)
 ```
-
 Note that the `echo = FALSE` parameter was added to the code chunk to prevent printing of the R code that generated the plot.
