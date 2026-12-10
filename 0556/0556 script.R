@@ -1,3 +1,5 @@
+data<-readRDS("data/data.rds")
+library(here)
 library(ggplot2)
 
 png(filename=here("0556","newplot.png"),width=1000,height=1000,res=72*2)
