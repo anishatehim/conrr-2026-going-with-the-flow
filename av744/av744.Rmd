@@ -1,0 +1,26 @@
+```{r}
+library(ggplot2)
+
+newdata <- DATA
+str(newdata)
+
+summary(newdata$age)
+summary(newdata$circumference)
+
+#Temperature and age 
+myNewplot <- ggplot(data = newdata, aes(x=age, y=circumference, colour = factor(Tree))) + geom_line() + geom_point(size = 1) +
+  scale_x_continuous(
+    name = "Age of participants", 
+    limits = c(0,NA), 
+    expand = expansion(mult = c(0, 0.1))) + 
+  scale_y_continuous(
+    name = "Circumference of participants", 
+    limits = c(0, NA), 
+    expand = expansion(mult = c(0, 0.1))
+  ) + labs(title = "Figure 1: A plot of Age versus Circumference") 
+ggsave("myNewplot.png")
+
+
+
+```
+
