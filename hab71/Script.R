@@ -1,5 +1,3 @@
-install.packages("here")
-
 library("here")
 
 DATA <- readRDS(here("data","data.rds"))
