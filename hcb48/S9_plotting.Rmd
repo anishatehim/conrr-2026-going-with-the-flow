@@ -1,0 +1,64 @@
+---
+title: "S9_plotting"
+author: "Hannah"
+date: "2026-12-10"
+output:
+  html_document: default
+  word_document: default
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+## Fixing Simon's Plot
+
+[**Loading the dataset:**]{.underline}
+
+```{r}
+library("here")
+here() # tells you the file path
+here("data.rds")
+data <-readRDS("/Users/hannah/GIT/conrr-2026-going-with-the-flow/data/data.rds")
+```
+
+[**Simon's Plot**]{.underline}
+
+It look's terrible!
+
+```{r}
+png(filename=here("hcb48","Simon_plot.png"),width=800,height=1200,bg="lightblue",res=72*2)
+layout(mat=matrix(1:2,nrow=2),heights=c(3,1))
+boxplot(circumference ~ age, data=data)
+boxplot(temperature ~ age, data=data,col="red")
+dev.off()
+```
+
+[**Hannah's Updated BoxPlot**]{.underline}
+
+```{r}
+png(filename=here("hcb48","HCB48_boxplot.png"),width=800,height=1200,bg="white",res=72*2)
+layout(mat=matrix(1:2,nrow=2),heights=c(2,2))
+boxplot(circumference ~ age, data=data,main="A bunch of random stuff", xlab="Age in Days", ylab="Circumference in some unit",sub="(I know this still looks bad)")
+boxplot(temperature ~ age, data=data,col="white", main="What the heck is this age numbering", ylab="Temperature in Celsius", xlab="Age in Days")
+dev.off()
+```
+
+[**Graphing it a different way??**]{.underline}
+
+```{r}
+png(filename=here("hcb48","Hannah_plot.png"),width=800,height=1200,bg="white",res=72*2)
+layout(mat=matrix(1:2,nrow=2),heights=c(3,3))
+plot(circumference ~ age, data=data, main="A bunch of random stuff", xlab="Age in Days", ylab="Circumference in some unit",sub="(I know this still looks bad)")
+plot(temperature ~ age, data=data,col="black", main="What the heck is this age numbering", ylab="Temperature in Celsius", xlab="Age in Days")
+```
+
+Trying random stuff...ignore cause still working on this:
+
+```{r}
+png(filename=here("hcb48","edited_plot.png"),width=800,height=1200,bg="white",res=72*2)
+layout(mat=matrix(1:2,nrow=2),heights=c(3,3))
+plot(circumference ~ age, data=data, main="A bunch of random stuff", xlab="Age in Days", ylab="Circumference in some unit")
+plot(temperature ~ age, data=data,col="black", main="What the heck is this age numbering", ylab="Temperature in Celsius", xlab="Age in Days")
+legend(x="topright", y=1, legend=levels(as.factor(data$age)), col=c("green","blue","red","orange","yellow","purple","pink"),pch=1)
+```
